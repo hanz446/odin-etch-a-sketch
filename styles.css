@@ -1,0 +1,32 @@
+* {
+    outline: 2px solid red;
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+}
+
+.pixel-container {
+    width: 32rem;
+    aspect-ratio: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+.active {
+    background-color: black;
+}
+
+/* .pixel {
+    width: 3rem;
+    aspect-ratio: 1;
+} */
