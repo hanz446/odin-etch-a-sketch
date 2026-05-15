@@ -8,7 +8,36 @@
     <script src="script.js" defer></script>
 </head>
 <body>
-    <div class="pixel-container"></div>
-    <button type="button" id="reset-button" class="button">Reset</button>
+    <div class="main-container">
+        <div class="pixel-container"></div>
+        <div class="options-container">
+            <div class="size-selector-container">
+                <span class="radio-label">Size:</span>
+                <div class="radio-container">
+                    <input type="radio" id="16-radio" class="radio-button" name="size-selector" value="16" checked>
+                    <label for="16-radio">16 x 16</label>
+
+                    <input type="radio" id="32-radio" class="radio-button" name="size-selector" value="32">
+                    <label for="32-radio">32 x 32</label>
+
+                    <input type="radio" id="64-radio" class="radio-button" name="size-selector" value="64">
+                    <label for="64-radio">64 x 64</label>
+                </div>
+            </div>
+            <div class="color-selector-container">
+                <label for="color-selector">Color:</label>
+                <select name="color" id="color-selector">
+                    <option value="black">Black</option>
+                    <option value="red">Red</option>
+                    <option value="blue">Blue</option>
+                    <option value="green">Green</option>
+                    <option value="yellow">Yellow</option>
+                    <option value="magenta">Magenta</option>
+                    <option value="cyan">Cyan</option>
+                </select>
+            </div>
+            <button type="button" id="reset-button" class="button">Reset</button>
+        </div>
+    </div>
 </body>
 </html>
