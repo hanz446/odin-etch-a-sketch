@@ -2,14 +2,19 @@
 class EtchSketch {
     constructor () {
         this.pixelContainer = document.querySelector(".pixel-container");
-        this.sizeSelectorContainer = document.querySelector(".size-selector-container")
+        this.sizeSelectorContainer = document.querySelector(".size-selector-container");
+        this.colorSelector = document.querySelector("#color-selector");
         this.resetBtn = document.querySelector("#reset-button");
         this.pixels = null;
 
+        this.sketchColor = "black";
+        this.defaultPixelColor = "var(--paper)";
+
         this.setUI();
 
-        this.pixelContainer.addEventListener("mouseover", (event) => event.target.classList.add("active"));
-        this.sizeSelectorContainer.addEventListener("click", () => this.setUI())
+        this.pixelContainer.addEventListener("mouseover", (event) => event.target.style.backgroundColor = this.sketchColor);
+        this.sizeSelectorContainer.addEventListener("click", () => this.setUI());
+        this.colorSelector.addEventListener("change", (event) => this.sketchColor = event.target.value)
         this.resetBtn.addEventListener("click", () => this.reset());
     }
 
@@ -35,14 +40,15 @@ class EtchSketch {
                 pixel.className = "pixel";
                 pixel.style.width = `${32 / this.pixelPerSide}rem`;
                 pixel.style.aspectRatio = "1";
-                pixel.style.border = "1px solid black";
+                pixel.style.backgroundColor = `${this.defaultPixelColor}`;
+                pixel.style.border = "1px solid var(--border-muted)";
                 this.pixelContainer.appendChild(pixel);
             }
         }
     }
 
     reset() {
-        this.pixels.forEach((pixel) => pixel.classList.remove("active"));
+        this.pixels.forEach((pixel) => pixel.style.backgroundColor = this.defaultPixelColor);
     }
 }
 

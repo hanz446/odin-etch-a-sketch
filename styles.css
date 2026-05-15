@@ -3,9 +3,30 @@
     margin: 0px;
     padding: 0px;
     box-sizing: border-box;
+    color: var(--text-muted);
+    font-family: "Manrope", sans-serif;
+}
+
+:root {
+    --bg-dark: oklch(26.119% 0.02106 301.52);
+    --bg: oklch(31.997% 0.05536 306.461);
+    --bg-light: oklch(77.16% 0.03623 307.862);
+    --text: oklch(0.96 0.05 305);
+    --text-muted: oklch(34.132% 0.01973 301.859);
+    --highlight: oklch(67.184% 0.08156 305.811);
+    --border: oklch(33.389% 0.04179 304.093);
+    --border-muted: oklch(30.026% 0.05047 305.664 / 0.3);
+    --primary: oklch(0.76 0.1 305);
+    --secondary: oklch(0.76 0.1 125);
+    --danger: oklch(0.7 0.05 30);
+    --warning: oklch(0.7 0.05 100);
+    --success: oklch(0.7 0.05 160);
+    --info: oklch(0.7 0.05 260);
+    --paper: oklch(94.558% 0.01713 106.827);
 }
 
 body {
+    background-color: var(--bg-dark);
     height: 100dvh;
     display: flex;
     flex-direction: column;
@@ -14,12 +35,16 @@ body {
 }
 
 .main-container {
+    background: linear-gradient(0deg, var(--bg) 0%, #78559a 100%);
     display: flex;
+    justify-content: center;
     flex-direction: column;
     padding: 3rem;
-    border: 2px solid black;
+    border: 2px solid var(--border);
+    border-top: 2px solid var(--highlight);
     border-radius: 2rem;
-    gap: 0.5rem;
+    gap: 2rem;
+    box-shadow: 0rem 0.5rem 1rem rgba(0,0,0,0.6);
 }
 
 .pixel-container {
@@ -28,22 +53,33 @@ body {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
-    border: 0px solid black;
+    outline: 1px solid var(--border);
+    border-radius: 0.8rem;
+    overflow: hidden;
+    position: relative;
 }
-
-.active {
-    background-color: black;
+.pixel-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    box-shadow: inset 0 0 1rem rgba(0,0,0,0.6);
+    pointer-events: none;
 }
 
 .options-container {
+    background-color: var(--bg-light);
     display: flex;
     justify-content: space-around;
     padding: 1rem;
-    border: 2px solid black;
+    border: 2px solid var(--border);
     border-radius: 0.8rem;
+    box-shadow: inset 0 0 1rem rgba(0,0,0,0.6);
 }
 
 .size-selector-container {
     display: flex;
-    gap: 1rem;
+    gap: 0.25rem;
 }
