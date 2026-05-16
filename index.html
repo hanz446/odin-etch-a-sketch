@@ -12,33 +12,37 @@
 </head>
 <body>
     <div class="main-container">
+        <div class="title">Etch-A-Sketch</div>
         <div class="pixel-container"></div>
         <div class="options-container">
             <div class="size-selector-container">
-                <span class="radio-label">Size:</span>
                 <div class="radio-container">
                     <input type="radio" id="16-radio" class="radio-button" name="size-selector" value="16" checked>
-                    <label for="16-radio">16 x 16</label>
+                    <label for="16-radio" class="radio-label">16 x 16</label>
 
                     <input type="radio" id="32-radio" class="radio-button" name="size-selector" value="32">
-                    <label for="32-radio">32 x 32</label>
+                    <label for="32-radio" class="radio-label">32 x 32</label>
 
                     <input type="radio" id="64-radio" class="radio-button" name="size-selector" value="64">
-                    <label for="64-radio">64 x 64</label>
+                    <label for="64-radio" class="radio-label">64 x 64</label>
                 </div>
+                <span class="selector-label">Size:</span>
             </div>
             <div class="color-selector-container">
-                <label for="color-selector">Color:</label>
                 <select name="color" id="color-selector">
-                    <option value="black">Black</option>
-                    <option value="red">Red</option>
-                    <option value="blue">Blue</option>
-                    <option value="green">Green</option>
-                    <option value="yellow">Yellow</option>
-                    <option value="magenta">Magenta</option>
-                    <option value="cyan">Cyan</option>
-                    <option value="white">White</option>
+                    <option value="black"><span class="color-preview" style="background-color: black;"></span>Black</option>
+                    <option value="red"><span class="color-preview" style="background-color: red;"></span>Red</option>
+                    <option value="blue"><span class="color-preview" style="background-color: blue;"></span>Blue</option>
+                    <option value="green"><span class="color-preview" style="background-color: green;"></span>Green</option>
+                    <option value="yellow"><span class="color-preview" style="background-color: yellow;"></span>Yellow</option>
+                    <option value="magenta"><span class="color-preview" style="background-color: magenta;"></span>Magenta</option>
+                    <option value="cyan"><span class="color-preview" style="background-color: cyan;"></span>Cyan</option>
+                    <option value="brown"><span class="color-preview" style="background-color: brown;"></span>Brown</option>
+                    <option value="white"><span class="color-preview" style="background-color: white;"></span>White</option>
+                    <option value="random"><span class="color-preview" style="background: conic-gradient(red, yellow, lime, aqua, blue, magenta, red);"></span>Random</option>
+                    <option value="erase"><span class="color-preview" style="background-color: oklch(94.558% 0.01713 106.827);"></span>Erase</option>
                 </select>
+                <label for="color-selector" class="selector-label">Color:</label>
             </div>
             <button type="button" id="reset-button" class="button">Reset</button>
         </div>
